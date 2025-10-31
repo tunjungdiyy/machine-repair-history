@@ -3,8 +3,6 @@ package com.anoman.mechinerepair.repository.review;
 import com.anoman.mechinerepair.shared.MachineRepairReviewBuilder;
 import com.anoman.mechinerepair.config.DatabaseConfig;
 import com.anoman.mechinerepair.model.review.MachineRepairReview;
-import com.anoman.mechinerepair.shared.MachineBuilder;
-import com.anoman.mechinerepair.shared.MachineCategoryBuilder;
 import lombok.extern.slf4j.Slf4j;
 
 import java.sql.PreparedStatement;
@@ -17,7 +15,7 @@ import java.util.List;
 public class MachineRepairReviewRepositoryImpl implements MachineRepairReviewRepository{
 
     @Override
-    public List<MachineRepairReview> reviewMesin() {
+    public List<MachineRepairReview> reviewMesin(Long from, Long to) {
 
         /**
          * select
@@ -39,9 +37,12 @@ public class MachineRepairReviewRepositoryImpl implements MachineRepairReviewRep
                     "from machine m " +
                     "join machine_category mc on mc.id = m.category_id " +
                     "left join machine_repair mr on mr.machine_id = m.id " +
+                    "where mr.end_date between ? and ? " +
                     "group by m.id, mc.id order by repair desc";
 
             PreparedStatement preparedStatement = DatabaseConfig.getConnection().prepareStatement(query);
+            preparedStatement.setLong(1, from);
+            preparedStatement.setLong(2, to);
             ResultSet resultSet = preparedStatement.executeQuery();
 
             while (resultSet.next()) {
@@ -59,7 +60,7 @@ public class MachineRepairReviewRepositoryImpl implements MachineRepairReviewRep
     }
 
     @Override
-    public List<MachineRepairReview> findbyStatus(String status) {
+    public List<MachineRepairReview> findbyStatus(String status, Long from, Long to) {
         /**
          * select
          * m.*,
@@ -80,11 +81,14 @@ public class MachineRepairReviewRepositoryImpl implements MachineRepairReviewRep
                     "from machine m " +
                     "join machine_category mc on mc.id = m.category_id " +
                     "left join machine_repair mr on mr.machine_id = m.id " +
-                    "where m.status = ? " +
+                    "where m.status = ? and " +
+                    "mr.end_date between ? and ? " +
                     "group by m.id, mc.id order by repair desc";
 
             PreparedStatement preparedStatement = DatabaseConfig.getConnection().prepareStatement(query);
             preparedStatement.setString(1, status.toUpperCase());
+            preparedStatement.setLong(2, from);
+            preparedStatement.setLong(3, to);
             ResultSet resultSet = preparedStatement.executeQuery();
 
             while (resultSet.next()) {
@@ -101,7 +105,7 @@ public class MachineRepairReviewRepositoryImpl implements MachineRepairReviewRep
     }
 
     @Override
-    public List<MachineRepairReview> findByCategoryMachine(String categoryName) {
+    public List<MachineRepairReview> findByCategoryMachine(String categoryName, Long from, Long to) {
         /**
          * select
          * m.*,
@@ -122,11 +126,14 @@ public class MachineRepairReviewRepositoryImpl implements MachineRepairReviewRep
                     "from machine m " +
                     "join machine_category mc on mc.id = m.category_id " +
                     "left join machine_repair mr on mr.machine_id = m.id " +
-                    "where mc.category_name = ? " +
+                    "where mc.category_name = ? and " +
+                    "mr.end_date between ? and ? " +
                     "group by m.id, mc.id order by repair desc";
 
             PreparedStatement preparedStatement = DatabaseConfig.getConnection().prepareStatement(query);
             preparedStatement.setString(1, categoryName.toUpperCase());
+            preparedStatement.setLong(2, from);
+            preparedStatement.setLong(3, to);
             ResultSet resultSet = preparedStatement.executeQuery();
 
             while (resultSet.next()) {
@@ -143,7 +150,7 @@ public class MachineRepairReviewRepositoryImpl implements MachineRepairReviewRep
     }
 
     @Override
-    public List<MachineRepairReview> findByCategoryAndStatus(String status, String categoryName) {
+    public List<MachineRepairReview> findByCategoryAndStatus(String status, String categoryName, Long from, Long to) {
         /**
          * select
          * m.*,
@@ -164,12 +171,15 @@ public class MachineRepairReviewRepositoryImpl implements MachineRepairReviewRep
                     "from machine m " +
                     "join machine_category mc on mc.id = m.category_id " +
                     "left join machine_repair mr on mr.machine_id = m.id " +
-                    "where mc.category_name = ? and m.status = ? " +
+                    "where mc.category_name = ? and m.status = ? and " +
+                    "mr.end_date between ? and ? " +
                     "group by m.id, mc.id order by repair desc";
 
             PreparedStatement preparedStatement = DatabaseConfig.getConnection().prepareStatement(query);
             preparedStatement.setString(1, categoryName.toUpperCase());
             preparedStatement.setString(2, status.toUpperCase());
+            preparedStatement.setLong(3, from);
+            preparedStatement.setLong(4, to);
             ResultSet resultSet = preparedStatement.executeQuery();
 
             while (resultSet.next()) {

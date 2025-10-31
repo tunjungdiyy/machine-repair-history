@@ -28,4 +28,8 @@ public interface MachineService {
 
     List<Machine> findBynumberContain(String keyword);
 
+    List<Machine> findByStatus(String status);
+
+    List<Machine> findAllBynumberContain(String keyword);
+
 }

@@ -349,4 +349,63 @@ public class MachineRepositoryImpl implements MachineRepository{
 
         return machineList;
     }
+
+    @Override
+    public List<Machine> findbyStatus(String status) {
+        List<Machine> machineList = new ArrayList<>();
+        /**
+         * select * from machine
+         * join machine_category on machine_category.id = machine.category_id;
+         */
+        try {
+            String query = "select * from " + table + " join " +
+                    categoryTableName.getTableName() + " on " + categoryTableName.getTableName() + "." +
+                    categoryTableName.getIdColumn() + " = " + table + "." + categoryId +
+                    " where " + table + "." + this.status + " = ? " +
+                    " order by " + table + "." + number + " asc ";
+            PreparedStatement preparedStatement = DatabaseConfig.getConnection().prepareStatement(query);
+            preparedStatement.setString(1, status.toUpperCase());
+            ResultSet resultSet = preparedStatement.executeQuery();
+
+            while (resultSet.next()) {
+                machineList.add(builder.machine(resultSet));
+            }
+
+            resultSet.close();
+            preparedStatement.close();
+        } catch (SQLException e) {
+            log.error("failed find by Status : " + String.valueOf(e), getClass());
+        }
+
+        return machineList;
+    }
+
+    @Override
+    public List<Machine> findAllByNumberMcContain(String keyword) {
+        List<Machine> machineList = new ArrayList<>();
+        /**
+         * select * from machine
+         * join machine_category on machine_category.id = machine.category_id;
+         */
+        try {
+            String query = "select * from " + table + " join " +
+                    categoryTableName.getTableName() + " on " + categoryTableName.getTableName() + "." +
+                    categoryTableName.getIdColumn() + " = " + table + "." + categoryId +
+                    " where " + table + "." + number + " like " + "'%" + keyword.toUpperCase() + "%'" +
+                    " order by " + table + "." + number + " asc ";
+            PreparedStatement preparedStatement = DatabaseConfig.getConnection().prepareStatement(query);
+            ResultSet resultSet = preparedStatement.executeQuery();
+
+            while (resultSet.next()) {
+                machineList.add(builder.machine(resultSet));
+            }
+
+            resultSet.close();
+            preparedStatement.close();
+        } catch (SQLException e) {
+            log.error("failed find by Number mc Contain : " + String.valueOf(e), getClass());
+        }
+
+        return machineList;
+    }
 }

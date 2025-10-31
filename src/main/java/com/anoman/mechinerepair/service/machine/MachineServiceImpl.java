@@ -105,4 +105,14 @@ public class MachineServiceImpl implements MachineService{
     public List<Machine> findBynumberContain(String keyword) {
         return machineRepository.findByNumberMcContain(keyword);
     }
+
+    @Override
+    public List<Machine> findByStatus(String status) {
+        return machineRepository.findbyStatus(status);
+    }
+
+    @Override
+    public List<Machine> findAllBynumberContain(String keyword) {
+        return machineRepository.findAllByNumberMcContain(keyword);
+    }
 }

@@ -3,6 +3,7 @@
 <?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
@@ -41,6 +42,16 @@
                         <Insets left="5.0" />
                      </HBox.margin>
                   </ComboBox>
+                  <DatePicker fx:id="datefrom" prefHeight="30.0" promptText="Dari">
+                     <HBox.margin>
+                        <Insets left="5.0" />
+                     </HBox.margin>
+                  </DatePicker>
+                  <DatePicker fx:id="dateTo" layoutX="380.0" layoutY="17.0" prefHeight="30.0" promptText="Sampai">
+                     <HBox.margin>
+                        <Insets left="5.0" />
+                     </HBox.margin>
+                  </DatePicker>
                   <HBox fx:id="btnFilter" onMouseClicked="#fncFilter" prefHeight="100.0" prefWidth="30.0" styleClass="btnMenu" stylesheets="@css/submenu.css">
                      <HBox.margin>
                         <Insets bottom="5.0" left="10.0" top="5.0" />

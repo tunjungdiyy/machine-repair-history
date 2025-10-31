@@ -16,7 +16,7 @@ public class FooterPdfBuilder extends PdfPageEventHelper {
 
     private  final String exportTime;
 
-    public  FooterPdfBuilder() {
+    public FooterPdfBuilder() {
         // Format timestamp sekali saat objek dibuat
         this.exportTime = LocalDateTime.now()
                 .format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm"));

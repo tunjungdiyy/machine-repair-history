@@ -30,4 +30,8 @@ public interface MachineRepository {
 
     List<Machine> findByNumberMcContain(String keyword);
 
+    List<Machine> findbyStatus(String status);
+
+    List<Machine> findAllByNumberMcContain(String keyword);
+
 }

@@ -74,19 +74,7 @@
                   <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
                </GridPane.margin>
             </HBox>
-            <HBox fx:id="btnRepairDetail" alignment="CENTER" layoutX="413.0" layoutY="20.0" onMouseClicked="#fncRepairDetail" prefHeight="100.0" prefWidth="200.0" styleClass="card" stylesheets="@css/submenu.css" GridPane.columnIndex="3">
-               <children>
-                  <Label text="RINCIAN PERBAIKAN" textAlignment="CENTER" wrapText="true">
-                     <font>
-                        <Font name="DejaVu Sans Bold" size="14.0" />
-                     </font>
-                  </Label>
-               </children>
-               <GridPane.margin>
-                  <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
-               </GridPane.margin>
-            </HBox>
-            <HBox fx:id="btnUseOfPartRecap" alignment="CENTER" layoutX="612.0" layoutY="20.0" onMouseClicked="#fncUseOfPartRecap" prefHeight="100.0" prefWidth="200.0" styleClass="card" stylesheets="@css/submenu.css" GridPane.columnIndex="4">
+            <HBox fx:id="btnUseOfPartRecap" alignment="CENTER" layoutX="612.0" layoutY="20.0" onMouseClicked="#fncUseOfPartRecap" prefHeight="100.0" prefWidth="200.0" styleClass="card" stylesheets="@css/submenu.css" GridPane.columnIndex="3">
                <children>
                   <Label text="REKAP PENGGUNAAN SPARE PART" textAlignment="CENTER" wrapText="true">
                      <font>
@@ -98,7 +86,7 @@
                   <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
                </GridPane.margin>
             </HBox>
-            <HBox fx:id="btnUseOfPartDetails" alignment="CENTER" layoutX="811.0" layoutY="20.0" onMouseClicked="#fncUseOfPartDetail" prefHeight="100.0" prefWidth="200.0" styleClass="card" stylesheets="@css/submenu.css" GridPane.columnIndex="5">
+            <HBox fx:id="btnUseOfPartDetails" alignment="CENTER" layoutX="811.0" layoutY="20.0" onMouseClicked="#fncUseOfPartDetail" prefHeight="100.0" prefWidth="200.0" styleClass="card" stylesheets="@css/submenu.css" GridPane.columnIndex="4">
                <children>
                   <Label text="RINCIAN PENGGUNAAN SPARE PART" textAlignment="CENTER" wrapText="true">
                      <font>
@@ -110,7 +98,7 @@
                   <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
                </GridPane.margin>
             </HBox>
-            <HBox fx:id="btnUseOfPartMachineDetail" alignment="CENTER" layoutX="1010.0" layoutY="20.0" onMouseClicked="#fncUseOfPartMachine" prefHeight="100.0" prefWidth="200.0" styleClass="card" stylesheets="@css/submenu.css" GridPane.rowIndex="1">
+            <HBox fx:id="btnUseOfPartMachineDetail" alignment="CENTER" layoutX="1010.0" layoutY="20.0" onMouseClicked="#fncUseOfPartMachine" prefHeight="100.0" prefWidth="200.0" styleClass="card" stylesheets="@css/submenu.css" GridPane.columnIndex="5">
                <children>
                   <Label text="RINCIAN PENGGUNAAN SPARE PART (PER MESIN)" textAlignment="CENTER" wrapText="true">
                      <font>
